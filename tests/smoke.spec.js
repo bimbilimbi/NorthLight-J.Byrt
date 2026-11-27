@@ -118,14 +118,19 @@ test('export all data: downloads one dated JSON backup of everything in localSto
 });
 
 test('repository internals are not served (no dot-files, node_modules, or files outside the site)', async ({ request, baseURL }) => {
+  // GitHub Pages publishes the whole repository root, so it also serves harmless root dot-files such as
+  // .gitignore (checked against the live site, see RISKS.md R5). Our own server never serves any dot-file.
+  const isLocal = /^(127\.0\.0\.1|localhost|\[::1\])$/.test(new URL(baseURL).hostname);
   const hidden = [
-    '.git/config', '.git/HEAD', '.github/workflows/deploy.yml', '.gitignore', '.env', 'node_modules/@playwright/test/package.json',
+    '.git/config', '.git/HEAD', '.github/workflows/deploy.yml', '.env', 'node_modules/@playwright/test/package.json',
+    ...(isLocal ? ['.gitignore'] : []),
     // path traversal attempts with encoded slashes (a plain "../" would be tidied up by the URL parser before sending)
     '..%2f..%2f..%2f..%2fetc%2fpasswd', '%2e%2e%2f%2e%2e%2f%2e%2e%2fetc%2fpasswd', '..%2f..%2f..%2fWindows%2fwin.ini', '..%5c..%5cWindows%5cwin.ini',
   ];
   for (const p of hidden) {
     const res = await request.get(new URL(p, baseURL).toString(), { failOnStatusCode: false });
-    expect(res.status(), `${p} must not be served`).toBe(404);
+    // "Not served" means a client error. Our server answers 404; GitHub Pages answers 400 to encoded slashes.
+    expect([400, 403, 404], `${p} must not be served (got ${res.status()})`).toContain(res.status());
   }
   expect((await request.get(new URL('index.html', baseURL).toString())).status()).toBe(200); // control: public files are served
 });

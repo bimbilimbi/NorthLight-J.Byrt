@@ -106,7 +106,7 @@ Northlight Studio is a fictional 25-person design studio. This repository is a *
 **What can happen.** A storage account is left publicly readable, a resource has no owner or cost tag so nobody notices it, a key or password is committed to the repository, or a deployment publishes more than intended.
 
 **Why it matters here.** A small team moves quickly and has no cloud specialist, which is when settings drift. Specific examples in this project:
-- The GitHub Pages deployment uploads the **whole repository root** (`path: '.'`), so folders such as `tools/`, `tests/` and files such as `rules.json` and `northlight.cloud.json` are public on the website. Nothing secret is in them, but the pattern would expose anything added later.
+- The GitHub Pages deployment uploads the **whole repository root** (`path: '.'`), so folders such as `tools/`, `tests/` and files such as `rules.json`, `northlight.cloud.json` and even `.gitignore` are public on the website. This was confirmed by running the Playwright suite against the live site. Nothing secret is in them, and `.git`, `.github`, `.env` and `node_modules` are not served, but the pattern would expose anything added later (for example a committed `.env`).
 - The demo staff passwords are in the source on purpose (see R3).
 
 **Likelihood: Medium. Impact: High.**
