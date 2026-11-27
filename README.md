@@ -7,6 +7,7 @@ A small static site: a landing page and a demo IT helpdesk. Plain HTML, CSS and 
 - `index.html` – landing page with navigation to the helpdesk.
 - `helpdesk.html` – ticket form (requester, issue, impact, urgency) and ticket list.
 - `troubleshoot.html` – click-through decision tree for "no internet" (link, IP, router, internet, DNS).
+- `staff.html` + `staff.js` – staff sign-in, roles, joiners and leavers (see "Staff access").
 
 ## Helpdesk behaviour
 
@@ -24,6 +25,19 @@ A small static site: a landing page and a demo IT helpdesk. Plain HTML, CSS and 
 - **Updates:** each ticket has an updates history where IT staff can add notes.
 - **Export:** "Export JSON" downloads all saved tickets, including updates, as a JSON file.
 - **Data:** all sample data is fake (five Northlight Studio scenarios). Use "Reset demo data" on the page to restore it.
+
+## Staff access (`staff.html`)
+
+A **browser-based learning model**. Real authentication runs on a server; checks in browser code can be bypassed. All data is fake.
+
+- **Users:** six fake staff in three groups (Design, Sales, IT). Maya Okafor is the new starter. The demo logins are listed on the page.
+- **Sign-in step 1:** username or email plus password, checked as `SHA-256(salt:password)` using the Web Crypto API. Only the salt and hash are stored, never the password. Failures show one generic message.
+- **Sign-in step 2:** a TOTP code (RFC 6238, HMAC-SHA1, 30 s, 6 digits, ±1 step allowed, no reuse of a code). The demo helper panel shows the current code and a countdown for any user.
+- **Roles:** only signed-in, active IT users can open the IT Admin section. The check is repeated on every admin action.
+- **Joiners and leavers:** IT can add a joiner (temporary password shown once) and mark a leaver, who is blocked at sign-in immediately. You cannot mark yourself, and the last active IT user is protected. Re-activate is available for testing.
+- **CSV import:** paste or upload `name,email,group,role,password` (password optional). Passwords are hashed, bad or duplicate rows are skipped with a reason, and limits are 100 rows and 100 KB.
+- **Storage:** users, statuses and a 20-entry activity log are in `localStorage` (`staff.users.v1`, `staff.audit.v1`). The signed-in session is in `sessionStorage`. "Reset demo data" restores the seed.
+- **Tests:** `node tools/test-staff.js` (hashing, RFC 6238 vectors, sign-in, roles, joiners, leavers, CSV).
 
 ## Tools (`tools/`)
 

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff access - NorthLight</title>
+  <link rel="stylesheet" href="helpdesk.css">
+  <style>
+    .table-wrap { overflow-x: auto; }
+    .grid { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .grid th, .grid td { text-align: left; padding: .35rem .75rem .35rem 0; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .code { font-size: 2rem; font-weight: 700; letter-spacing: .15em; font-variant-numeric: tabular-nums; margin: .25rem 0; }
+    .barwrap { height: .5rem; background: var(--border); border-radius: 4px; overflow: hidden; max-width: 16rem; }
+    .bar { height: 100%; background: var(--accent); transition: width .9s linear; }
+    .cols { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+    .sub { border-top: 1px solid var(--border); padding-top: .75rem; margin-top: 1rem; }
+    .audit { margin: 0; padding-left: 1.25rem; font-size: .85rem; color: var(--muted); }
+    .notice:empty { display: none; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .results ul { margin: .25rem 0 0; padding-left: 1.25rem; }
+    #csvText { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; min-height: 6rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="helpdesk.html">Helpdesk</a></li>
+        <li><a href="troubleshoot.html">Troubleshoot</a></li>
+        <li><a href="staff.html" aria-current="page">Staff</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Staff access</h1>
+    <p class="notice" role="note"><strong>Learning model.</strong> This runs entirely in your browser. Real authentication runs on a server (server-side password hashing such as bcrypt or argon2, rate limiting, real MFA, and access checks the user cannot edit). Checks made in browser code can be bypassed. All people and data here are fake.</p>
+    <p class="summary" id="status" role="status" aria-live="polite"></p>
+
+    <div class="cols">
+      <section class="panel" id="signin" aria-labelledby="signin-h">
+        <h2 id="signin-h">Sign in</h2>
+
+        <form id="form1" autocomplete="off" novalidate>
+          <p class="summary">Step 1 of 2: username or email, and password.</p>
+          <div class="field">
+            <label for="ident">Username or email</label>
+            <input id="ident" name="ident" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="pw">Password</label>
+            <input id="pw" name="pw" type="password" autocomplete="current-password" required>
+          </div>
+          <p class="error" id="err1" role="alert"></p>
+          <button type="submit" class="btn primary" id="go1">Continue</button>
+        </form>
+
+        <form id="form2" autocomplete="off" hidden novalidate>
+          <p class="summary">Step 2 of 2: enter the 6-digit code from your authenticator.</p>
+          <div class="field">
+            <label for="otp">6-digit code</label>
+            <input id="otp" name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+          </div>
+          <p class="error" id="err2" role="alert"></p>
+          <div class="ticket-actions">
+            <button type="submit" class="btn primary">Sign in</button>
+            <button type="button" class="btn" id="cancel2">Cancel</button>
+          </div>
+        </form>
+
+        <div id="signedin" hidden>
+          <p id="who"></p>
+          <p class="summary" id="access"></p>
+          <button type="button" class="btn" id="signout">Sign out</button>
+        </div>
+      </section>
+
+      <section class="panel" id="helper" aria-labelledby="helper-h">
+        <h2 id="helper-h">Demo helper</h2>
+        <p class="summary">Learning aids only. In real life the code lives on the user's phone and passwords are never shown.</p>
+
+        <h3>Authenticator</h3>
+        <label for="authUser">Show the code for</label>
+        <select id="authUser"></select>
+        <p class="code" id="code" aria-live="off">--- ---</p>
+        <div class="barwrap" aria-hidden="true"><div class="bar" id="bar"></div></div>
+        <p class="summary" id="left"></p>
+
+        <div class="sub">
+          <h3>Demo logins (fake)</h3>
+          <div class="table-wrap">
+            <table class="grid">
+              <thead><tr><th scope="col">Name</th><th scope="col">Username</th><th scope="col">Password</th><th scope="col">Group</th></tr></thead>
+              <tbody id="demoRows"></tbody>
+            </table>
+          </div>
+          <p class="summary">Joiners added below are not listed here; their temporary password is shown once when they are added.</p>
+          <button type="button" class="btn" id="reset">Reset demo data</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" id="admin" aria-labelledby="admin-h">
+      <h2 id="admin-h">IT Admin</h2>
+      <p class="notice" id="adminLocked">Restricted to the IT group. Sign in as an IT user (Sam Reyes or Tom Hale) to open it.</p>
+
+      <div id="adminBody" hidden>
+        <h3>Staff directory</h3>
+        <div class="table-wrap">
+          <table class="grid">
+            <thead><tr><th scope="col">Name</th><th scope="col">Username</th><th scope="col">Group</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+            <tbody id="dir"></tbody>
+          </table>
+        </div>
+        <p class="summary">A leaver is blocked from signing in immediately, and any open session ends at its next check.</p>
+
+        <div class="sub">
+          <h3>Add a joiner</h3>
+          <form id="joinerForm" autocomplete="off">
+            <div class="row">
+              <div class="field"><label for="jName">Full name</label><input id="jName" required maxlength="60"></div>
+              <div class="field"><label for="jGroup">Group</label>
+                <select id="jGroup"><option>Design</option><option>Sales</option><option>IT</option></select></div>
+              <div class="field"><label for="jRole">Role</label><input id="jRole" required maxlength="40"></div>
+            </div>
+            <button type="submit" class="btn primary">Add joiner</button>
+          </form>
+          <p class="notice" id="joinerResult" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="sub">
+          <h3>Import users from CSV</h3>
+          <p class="summary">Header row required: <code>name,email,group,role,password</code>. Password is optional (a temporary one is generated if blank, minimum 8 characters otherwise). Passwords are hashed before saving. Max 100 rows.</p>
+          <div class="field"><label for="csvFile">CSV file</label><input id="csvFile" type="file" accept=".csv,text/csv"></div>
+          <div class="field"><label for="csvText">...or paste CSV</label>
+            <textarea id="csvText" spellcheck="false" placeholder="name,email,group,role,password&#10;Lena Fox,lena.fox@northlight.example,Sales,Account Executive,Fake-Pass-123"></textarea></div>
+          <button type="button" class="btn primary" id="csvGo">Import users</button>
+          <div class="results" id="csvResult" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="sub">
+          <h3>Recent activity</h3>
+          <ol class="audit" id="audit"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="staff.js"></script>
+</body>
+</html>
