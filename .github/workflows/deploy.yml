@@ -15,7 +15,37 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Quality gate: if anything here fails, the deploy job below never starts.
+  check:
+    name: Checks (must pass before deploy)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Cloud governance check
+        run: node tools/check-cloud.js
+
+      # Runs every tools/test-*.js (including test-tools.js). All of them run so every failure is
+      # visible, then the step fails if any of them failed.
+      - name: Run tests
+        run: |
+          status=0
+          for f in tools/test-*.js; do
+            [ -e "$f" ] || continue
+            echo "=== $f"
+            node "$f" || status=1
+          done
+          exit $status
+
   deploy:
+    name: Deploy to GitHub Pages
+    needs: check
     runs-on: ubuntu-latest
     environment:
       name: github-pages

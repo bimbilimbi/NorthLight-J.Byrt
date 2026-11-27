@@ -4,7 +4,10 @@
 // No libraries: Web Crypto API for SHA-256 and HMAC-SHA1 (TOTP).
 (() => {
   const GROUPS = ['Design', 'Sales', 'IT'];
-  const KEYS = { users: 'staff.users.v1', audit: 'staff.audit.v1', session: 'staff.session.v1' };
+  const CFG = globalThis.NorthlightConfig; // shared settings (config.js); defaults below if it is not loaded
+  const KEYS = CFG
+    ? { users: CFG.storageKeys.staffUsers, audit: CFG.storageKeys.staffAudit, session: CFG.storageKeys.staffSession }
+    : { users: 'staff.users.v1', audit: 'staff.audit.v1', session: 'staff.session.v1' };
   const STEP_MS = 30000;
   const AUDIT_MAX = 20;
   const CSV_MAX_CHARS = 100000;

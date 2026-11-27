@@ -1,0 +1,49 @@
+{
+  "name": "Northlight Studio IT",
+  "description": "Cloud architecture specification (Azure style). This is a description only: nothing here is deployed, and the live site runs on GitHub Pages. tools/check-cloud.js checks the tags and names in this file.",
+  "provider": "azure",
+  "location": "westeurope",
+  "resources": [
+    {
+      "type": "resourceGroup",
+      "name": "rg-northlight-prod",
+      "location": "westeurope",
+      "tags": {
+        "owner": "northlight-it",
+        "env": "prod",
+        "cost-center": "cc-1001"
+      }
+    },
+    {
+      "type": "webApp",
+      "name": "app-northlight-prod",
+      "resourceGroup": "rg-northlight-prod",
+      "properties": {
+        "kind": "static-site",
+        "httpsOnly": true,
+        "minimumTlsVersion": "1.2"
+      },
+      "tags": {
+        "owner": "northlight-it",
+        "env": "prod",
+        "cost-center": "cc-1001"
+      }
+    },
+    {
+      "type": "storageAccount",
+      "name": "stnorthlightprod",
+      "resourceGroup": "rg-northlight-prod",
+      "properties": {
+        "sku": "Standard_LRS",
+        "kind": "StorageV2",
+        "allowBlobPublicAccess": false,
+        "supportsHttpsTrafficOnly": true
+      },
+      "tags": {
+        "owner": "northlight-it",
+        "env": "prod",
+        "cost-center": "cc-1001"
+      }
+    }
+  ]
+}

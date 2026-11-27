@@ -2,7 +2,8 @@
 // crm.js - small browser-based CRM: leads, accounts, contacts, opportunities, support cases.
 // Data lives in localStorage (key crm.data.v1). All data is fake. No libraries; the chart is inline SVG.
 (() => {
-  const KEY = 'crm.data.v1';
+  const CFG = globalThis.NorthlightConfig; // shared settings (config.js); defaults below if it is not loaded
+  const KEY = CFG ? CFG.storageKeys.crm : 'crm.data.v1';
   const STAGES = ['Lead', 'Qualified', 'Quote', 'Won', 'Lost'];
   const CONVERT_STAGES = ['Qualified', 'Quote'];
   const OPEN_STAGES = ['Lead', 'Qualified', 'Quote'];

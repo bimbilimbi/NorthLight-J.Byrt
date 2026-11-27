@@ -128,8 +128,15 @@
     </section>
   </main>
   <footer class="site-footer">
-    <p>Northlight Studio is a fictional studio. All names, numbers and data on this site are fake demo data.</p>
+    <div class="footer-inner">
+      <p>Northlight Studio is a fictional studio. All names, numbers and data on this site are fake demo data.</p>
+      <p class="footer-meta"><span id="site-info"></span>
+        <button type="button" class="btn small" id="export-all" title="Download everything stored in this browser as one JSON backup file">Export all data</button></p>
+      <p class="export-status" id="export-status" role="status" aria-live="polite"></p>
+    </div>
   </footer>
+  <script src="config.js"></script>
   <script src="staff.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

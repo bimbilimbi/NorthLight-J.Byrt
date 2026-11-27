@@ -4,7 +4,10 @@
 // conditions, action types and {{templates}}. Everything is a SIMULATION: no real emails or
 // messages are sent, and all data is fake. No libraries.
 (() => {
-  const KEYS = { outbox: 'automation.outbox.v1', log: 'automation.log.v1', tickets: 'helpdesk.tickets.v1' };
+  const CFG = globalThis.NorthlightConfig; // shared settings (config.js); defaults below if it is not loaded
+  const KEYS = CFG
+    ? { outbox: CFG.storageKeys.automationOutbox, log: CFG.storageKeys.automationLog, tickets: CFG.storageKeys.helpdesk }
+    : { outbox: 'automation.outbox.v1', log: 'automation.log.v1', tickets: 'helpdesk.tickets.v1' };
   const EVENT_SUBMITTED = 'enquiry.submitted';
   const FIELDS = ['name', 'email', 'message'];
   const OPERATORS = ['containsWord', 'contains', 'equals'];

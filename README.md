@@ -68,6 +68,16 @@ A small rules-driven engine that runs when someone submits the contact form on t
 - **Dashboard:** `automation.html` shows the active rules, a test trigger with normal and urgent examples, the Outbox and the execution log, each with a clear button.
 - **Tests:** `node tools/test-automation.js`.
 
+## Cloud readiness and CI/CD
+
+- **`health.json`:** app name ("Northlight Studio IT"), version `1.0.0`, build date and status. The page footer reads the version and date from it. When pages are opened from a file, the footer simply shows the app name and environment.
+- **`config.js`:** shared settings: app name, environment label, every storage key, and the default Help Desk response targets. It loads before the other scripts on every page. Each module keeps the same built-in defaults as a fallback, and `tools/test-cloud.js` fails if they ever differ from `config.js`.
+- **Export all data:** the button in the footer of every page downloads everything in the browser's `localStorage` as one file, `northlight-backup-YYYY-MM-DD.json`, with the app name, version, export time and one entry per key. The staff login session is not included. The backup contains the fake demo staff accounts (password hashes and authenticator secrets), so treat it like any other file with credentials in it.
+- **`northlight.cloud.json`:** an Azure-style specification (resource group `rg-northlight-prod`, web app `app-northlight-prod`, storage account `stnorthlightprod`), each with the tags `owner`, `env` and `cost-center`. It is a description only. Nothing is deployed to Azure, and the live site runs on GitHub Pages.
+- **`node tools/check-cloud.js`:** the governance checker. It exits with code 1 and prints each problem if a resource lacks a required tag, has an empty tag value, or breaks the naming rules (`rg-` plus lowercase letters, numbers and single hyphens, up to 90 characters; `app-` likewise, up to 60; `st` plus lowercase letters and numbers only, 3 to 24). It also checks that the file has a resource group, a web app and a storage account, that names are unique, and that each resource points at a resource group defined in the file. It exits with 0 when everything passes.
+- **CI/CD gate (`.github/workflows/deploy.yml`):** a `check` job runs `node tools/check-cloud.js` and then every `tools/test-*.js` (including `test-tools.js`). The `deploy` job has `needs: check`, so if any check fails, nothing is deployed to GitHub Pages. No packages are installed. The workflow only uses Node's built-in modules and GitHub's own actions.
+- **Tests:** `node tools/test-cloud.js` covers the checker (including its real exit codes), `northlight.cloud.json`, `health.json`, `config.js`, the backup builder and the workflow gate.
+
 ## Staff access (`staff.html`)
 
 A **browser-based learning model**. Real authentication runs on a server; checks in browser code can be bypassed. All data is fake.

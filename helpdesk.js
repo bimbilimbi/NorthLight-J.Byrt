@@ -1,10 +1,12 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'helpdesk.tickets.v1';
+  // Shared settings come from config.js; the built-in defaults are used if it is not loaded.
+  var CFG = window.NorthlightConfig;
+  var STORAGE_KEY = CFG ? CFG.storageKeys.helpdesk : 'helpdesk.tickets.v1';
   var STATUSES = ['New', 'In progress', 'Resolved'];
   // Response targets in minutes (elapsed time, not business hours).
-  var TARGETS = {
+  var TARGETS = CFG ? CFG.responseTargets : {
     P1: { minutes: 15, label: '15 minutes' },
     P2: { minutes: 60, label: '1 hour' },
     P3: { minutes: 240, label: '4 hours' }
