@@ -7,6 +7,7 @@ A small static site: a landing page and a demo IT helpdesk. Plain HTML, CSS and 
 - `index.html` + `index.js` – Northlight Studio website: hero, three services, four-question FAQ and a contact form (see "Website").
 - `helpdesk.html` – ticket form (requester, issue, impact, urgency) and ticket list.
 - `troubleshoot.html` – click-through decision tree for "no internet" (link, IP, router, internet, DNS).
+- `crm.html` + `crm.js` – customer system: leads, accounts, contacts, opportunities, pipeline chart and support cases (see "CRM").
 - `staff.html` + `staff.js` – staff sign-in, roles, joiners and leavers (see "Staff access").
 
 ## Helpdesk behaviour
@@ -40,6 +41,18 @@ The home page for a fictional 25-person design studio. No frameworks and no exte
 - **Accessibility:** skip link, labelled form with `aria-invalid` errors, text and button colours at WCAG AA contrast or better in light and dark mode, and a layout checked at 320 to 390 px wide.
 - All names, numbers and enquiries are fake.
 
+## CRM (`crm.html`, `crm.js`)
+
+A small customer system for the fictional studio. Plain HTML, CSS and JavaScript, with the chart drawn as inline SVG (no chart library). All data is fake and stored in the browser's `localStorage` under `crm.data.v1`.
+
+- **Entities:** leads, accounts, contacts and opportunities. Opportunities move through five stages: Lead, Qualified, Quote, Won and Lost.
+- **Convert:** the Convert button on a new lead creates a linked account, contact and opportunity (starting in Qualified or Quote) and marks the lead as Converted. The lead stays as a record. If an account with the same company name already exists, it is reused instead of duplicated.
+- **Outcome reason:** when a deal is Won or Lost, a short reason (up to 140 characters) can be saved. Changing the stage again clears it, because it described the old outcome.
+- **Support cases:** priority P1 to P3, status Open, In progress or Resolved, and a due time. A case that is not Resolved and past its due time is marked OVERDUE with a red border, a badge and text, so it is not shown by colour alone.
+- **Chart:** a responsive bar chart of opportunities per stage. It redraws after every change and has a text description for screen readers.
+- **Seed data:** on first load there are three fake leads and one open case that is already two hours overdue. There are no accounts or opportunities until a lead is converted. "Reset demo data" restores this.
+- **Tests:** `node tools/test-crm.js` covers seeding, convert, stages, reasons, cases, overdue logic, persistence and damaged storage.
+
 ## Staff access (`staff.html`)
 
 A **browser-based learning model**. Real authentication runs on a server; checks in browser code can be bypassed. All data is fake.
@@ -55,7 +68,7 @@ A **browser-based learning model**. Real authentication runs on a server; checks
 
 ## Tools (`tools/`)
 
-Node.js scripts using only built-in modules. They are **strictly read-only**: they read system state, send pings and do one DNS lookup, and never change a setting. They are repo-only and are not deployed to the website.
+Node.js scripts using only built-in modules. They are **strictly read-only**: they read system state, send pings and do one DNS lookup, and never change a setting. They are meant to be run from a clone of the repository. Because the Pages workflow publishes the whole repository root, the files are also reachable on the website, but nothing on the site links to them or runs them.
 
 - `node tools/pc-health.js [--save]` – OS info, free disk space, firewall status, last update date and pending restart. Exit code 1 if anything is a WARN. It does not search for pending updates online.
 - `node tools/network-doctor.js [--save]` – 5-step ladder: interface connected, valid IP (flags 169.254.x.x), ping gateway, ping 1.1.1.1, resolve/ping a domain. Prints PASS or FAIL per step and names the first failing step. Exit code is the first failing step number, or 0. Some routers ignore ping, so a step 3 failure with steps 4 and 5 passing is noted as probably harmless.

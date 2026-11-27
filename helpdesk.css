@@ -162,6 +162,43 @@ details p { margin: 0 0 .85rem; color: var(--muted); }
 .contact-details { list-style: none; margin: 0; padding: 0; }
 .contact-details li { margin-bottom: .45rem; }
 
+/* ---------- CRM ---------- */
+.jump { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.25rem; }
+.jump a { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: .25rem .8rem; font-size: .9rem; font-weight: 600; text-decoration: none; }
+.jump a:hover { background: var(--accent-soft); border-color: var(--accent); }
+.spaced { margin-top: 1.25rem; }
+.stats { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); margin: .5rem 0 1rem; }
+.stat { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: .6rem .8rem; }
+.stat-label { display: block; color: var(--muted); font-size: .8rem; }
+.stat strong { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.stat.alert { border-color: var(--danger); }
+.stat.alert strong { color: var(--danger); }
+.chart-wrap { max-width: 34rem; }
+.chart { display: block; width: 100%; height: auto; }
+.chart .grid-line { stroke: var(--border); stroke-width: 1; }
+.chart .axis-text { fill: var(--muted); font-size: 11px; }
+.chart .value-text { fill: var(--fg); font-size: 13px; font-weight: 700; }
+.bar-rect { transition: height .3s, y .3s; }
+.bar-Lead { fill: var(--muted); }
+.bar-Qualified, .bar-Quote { fill: var(--accent); }
+.bar-Won { fill: var(--p3); }
+.bar-Lost { fill: var(--danger); }
+.badge.st-Lead { color: var(--muted); }
+.badge.st-Qualified, .badge.st-Quote { color: var(--accent); }
+.badge.st-Won { color: var(--p3); }
+.badge.st-Lost { color: var(--danger); }
+.ticket.stage-Lead { border-left-color: var(--muted); }
+.ticket.stage-Qualified, .ticket.stage-Quote { border-left-color: var(--accent); }
+.ticket.stage-Won { border-left-color: var(--p3); }
+.ticket.stage-Lost { border-left-color: var(--danger); }
+.ticket.overdue { border-color: var(--danger); background: var(--card); box-shadow: 0 0 0 1px var(--danger); }
+.badge.overdue-badge { background: var(--danger); color: var(--card); border-color: var(--danger); letter-spacing: .04em; }
+.inline-form { margin-top: .85rem; padding-top: .85rem; border-top: 1px dashed var(--border); }
+.outcome { margin-top: .75rem; }
+.plain-list { list-style: none; margin: 0 0 .5rem; padding: 0; }
+.plain-list li { margin-bottom: .3rem; }
+.btn.small { padding: .15rem .6rem; font-size: .8rem; }
+
 /* ---------- Staff ---------- */
 .table-wrap { overflow-x: auto; }
 .grid { width: 100%; border-collapse: collapse; font-size: .9rem; }
@@ -170,7 +207,7 @@ details p { margin: 0 0 .85rem; color: var(--muted); }
 .code { font-size: 2.2rem; font-weight: 700; letter-spacing: .15em; font-variant-numeric: tabular-nums; margin: .25rem 0; color: var(--accent); }
 .barwrap { height: .5rem; background: var(--border); border-radius: 999px; overflow: hidden; max-width: 16rem; }
 .bar { height: 100%; background: var(--accent); transition: width .9s linear; }
-.cols { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); align-items: start; }
+.cols { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); align-items: start; }
 .cols .panel { margin-bottom: 0; }
 .sub { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.25rem; }
 .audit { margin: 0; padding-left: 1.25rem; font-size: .85rem; color: var(--muted); }
