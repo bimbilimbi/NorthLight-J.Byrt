@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helpdesk</title>
+  <link rel="stylesheet" href="helpdesk.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="helpdesk.html" aria-current="page">Helpdesk</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Helpdesk</h1>
+    <p id="storage-notice" class="notice" role="status" hidden></p>
+
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">New ticket</h2>
+      <form id="ticket-form" novalidate>
+        <div class="field">
+          <label for="requester">Requester</label>
+          <input id="requester" name="requester" type="text" maxlength="80" placeholder="e.g. Alex Example" autocomplete="off" required>
+          <p class="error" id="requester-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="title">Issue (short title)</label>
+          <input id="title" name="title" type="text" maxlength="120" placeholder="e.g. Cannot print to office printer" autocomplete="off" required>
+          <p class="error" id="title-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="description">Issue details</label>
+          <textarea id="description" name="description" rows="3" maxlength="1000" required></textarea>
+          <p class="error" id="description-error" role="alert"></p>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="impact">Impact</label>
+            <select id="impact" name="impact" required>
+              <option value="">Select…</option>
+              <option value="high">High – many users or a critical service</option>
+              <option value="medium">Medium – a team or a degraded service</option>
+              <option value="low">Low – one user, workaround available</option>
+            </select>
+            <p class="error" id="impact-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="urgency">Urgency</label>
+            <select id="urgency" name="urgency" required>
+              <option value="">Select…</option>
+              <option value="high">High – needs fixing now</option>
+              <option value="medium">Medium – soon</option>
+              <option value="low">Low – can wait</option>
+            </select>
+            <p class="error" id="urgency-error" role="alert"></p>
+          </div>
+        </div>
+        <p class="priority-preview" id="priority-preview" aria-live="polite">Priority: choose impact and urgency</p>
+        <button type="submit" class="btn primary">Create ticket</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="list-title">
+      <div class="list-head">
+        <h2 id="list-title">Tickets</h2>
+        <div class="controls">
+          <label for="filter">Show</label>
+          <select id="filter">
+            <option value="all">All</option>
+            <option value="New">New</option>
+            <option value="In progress">In progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+          <button type="button" class="btn" id="export-json">Export JSON</button>
+          <button type="button" class="btn" id="reset-demo">Reset demo data</button>
+        </div>
+      </div>
+      <p class="summary" id="summary" aria-live="polite"></p>
+      <table class="targets">
+        <caption class="sr-only">Response targets</caption>
+        <thead><tr><th scope="col">Priority</th><th scope="col">Response target</th></tr></thead>
+        <tbody id="targets-body"></tbody>
+      </table>
+      <ul class="tickets" id="ticket-list"></ul>
+      <p class="empty" id="empty" hidden>No tickets to show.</p>
+    </section>
+  </main>
+
+  <script src="helpdesk.js"></script>
+</body>
+</html>
