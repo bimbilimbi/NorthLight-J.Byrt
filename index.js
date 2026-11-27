@@ -66,12 +66,11 @@
     t(' We will reply within one working day.');
   }
 
+  // Errors are shown on submit and cleared as soon as the person edits the field. They are not shown
+  // when a field loses focus: a message appearing on blur pushes the Send button down before the
+  // click completes, so the first click on it could miss and the form would not submit.
   NAMES.forEach(function (n) {
-    var input = document.getElementById('c-' + n);
-    input.addEventListener('input', function () { setError(n, ''); });
-    input.addEventListener('blur', function () {
-      if (input.value.trim()) setError(n, check(n, input.value.trim()));
-    });
+    document.getElementById('c-' + n).addEventListener('input', function () { setError(n, ''); });
   });
 
   form.addEventListener('submit', function (e) {

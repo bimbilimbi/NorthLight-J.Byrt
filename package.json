@@ -1,0 +1,13 @@
+{
+  "name": "northlight-studio-it",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Northlight Studio IT: static demo site. No runtime dependencies; Playwright is used only for security tests.",
+  "scripts": {
+    "start": "node tests/server.js",
+    "test:security": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

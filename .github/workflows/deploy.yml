@@ -27,6 +27,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
 
       - name: Cloud governance check
         run: node tools/check-cloud.js
@@ -42,6 +43,26 @@ jobs:
             node "$f" || status=1
           done
           exit $status
+
+      # Playwright is the only dependency (dev only, installed from package-lock.json). The site itself
+      # has no runtime dependencies. The tests start a local static server and only test our own site.
+      - name: Install dependencies (Playwright test runner)
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Security tests (Playwright)
+        run: npx playwright test
+
+      - name: Upload Playwright report (only when tests fail)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+          if-no-files-found: ignore
 
   deploy:
     name: Deploy to GitHub Pages

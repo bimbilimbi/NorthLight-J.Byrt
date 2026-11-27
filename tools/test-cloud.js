@@ -321,10 +321,22 @@ test('workflow: official Pages actions, required permissions, and a check job th
   assert.ok(!/\|\| true/.test(y), 'check commands must not swallow failures');
 });
 
-test('workflow: no external packages are installed in CI', () => {
+test('workflow: the only thing installed in CI is Playwright (from the lockfile), and its tests gate the deploy', () => {
   const y = read('.github/workflows/deploy.yml');
-  assert.ok(!/npm (install|ci)|yarn|pnpm|pip install/.test(y));
-  assert.ok(!fs.existsSync(path.join(ROOT, 'package.json')) || !/"dependencies"/.test(read('package.json')));
+  assert.ok(/npm ci\b/.test(y), 'dependencies come from package-lock.json');
+  assert.ok(!/npm (install|i)\b|yarn|pnpm|pip install|npx -y/.test(y), 'no unlocked or other package managers');
+  assert.match(y, /npx playwright install --with-deps chromium/);
+  assert.match(y, /npx playwright test/);
+  const checkJob = y.slice(y.indexOf('\n  check:'), y.indexOf('\n  deploy:'));
+  assert.match(checkJob, /npm ci/);
+  assert.match(checkJob, /npx playwright test/, 'Playwright tests must run in the check job, before deploy');
+  assert.ok(checkJob.indexOf('node tools/check-cloud.js') < checkJob.indexOf('npx playwright test'));
+  const pkg = JSON.parse(read('package.json'));
+  assert.equal(pkg.dependencies, undefined, 'the site has no runtime dependencies');
+  assert.deepEqual(Object.keys(pkg.devDependencies), ['@playwright/test']);
+  assert.match(pkg.devDependencies['@playwright/test'], /^\d+\.\d+\.\d+$/, 'Playwright is pinned to an exact version');
+  assert.ok(fs.existsSync(path.join(ROOT, 'package-lock.json')), 'npm ci needs package-lock.json');
+  assert.ok(/^node_modules\/?$/m.test(read('.gitignore')), 'node_modules must be git-ignored');
 });
 
 test('every tools/test-*.js file exists so the CI loop has something to run', () => {
