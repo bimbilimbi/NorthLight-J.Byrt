@@ -15,7 +15,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; }
 .site-header, main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
-nav ul { list-style: none; display: flex; gap: 1rem; margin: 0; padding: 0; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; padding: 0; }
 nav a { color: var(--accent); font-weight: 600; }
 nav a[aria-current="page"] { text-decoration: none; color: var(--fg); }
 h1 { margin: 0 0 1rem; }

@@ -4,7 +4,7 @@ A small static site: a landing page and a demo IT helpdesk. Plain HTML, CSS and 
 
 ## Pages
 
-- `index.html` – landing page with navigation to the helpdesk.
+- `index.html` + `index.js` – Northlight Studio website: hero, three services, four-question FAQ and a contact form (see "Website").
 - `helpdesk.html` – ticket form (requester, issue, impact, urgency) and ticket list.
 - `troubleshoot.html` – click-through decision tree for "no internet" (link, IP, router, internet, DNS).
 - `staff.html` + `staff.js` – staff sign-in, roles, joiners and leavers (see "Staff access").
@@ -25,6 +25,16 @@ A small static site: a landing page and a demo IT helpdesk. Plain HTML, CSS and 
 - **Updates:** each ticket has an updates history where IT staff can add notes.
 - **Export:** "Export JSON" downloads all saved tickets, including updates, as a JSON file.
 - **Data:** all sample data is fake (five Northlight Studio scenarios). Use "Reset demo data" on the page to restore it.
+
+## Website (`index.html`)
+
+The home page for a fictional 25-person design studio. No frameworks and no external scripts.
+
+- **SEO:** title under 60 characters, meta description under 155, one H1, descriptive titles on every inline SVG, and FAQPage JSON-LD that matches the visible FAQ text word for word.
+- **Contact form:** name, email and message with inline validation. A valid submission creates a ticket directly in the Help Desk's `localStorage` key (`helpdesk.tickets.v1`) with priority P3, so it appears in the Help Desk list straight away. If the stored ticket data is damaged, the form shows an error and leaves it untouched.
+- **First visit:** if the Help Desk has never been opened, the enquiry becomes ticket HD-001 and the five demo tickets are not created. Use "Reset demo data" on the Help Desk page to bring them back.
+- **Accessibility:** skip link, labelled form with `aria-invalid` errors, text and button colours at WCAG AA contrast or better in light and dark mode, and a layout checked at 320 to 390 px wide.
+- All names, numbers and enquiries are fake.
 
 ## Staff access (`staff.html`)
 

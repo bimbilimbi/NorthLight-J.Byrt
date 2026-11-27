@@ -3,48 +3,204 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NorthLight</title>
+  <title>Northlight Studio | Brand, Web and Print Design</title>
+  <meta name="description" content="Northlight Studio is a 25-person design studio creating brand identities, websites and print for growing businesses. Start a project today.">
+  <link rel="stylesheet" href="helpdesk.css">
   <style>
-    :root { --bg:#f5f7fa; --fg:#1b2330; --muted:#5b6678; --accent:#1f5fbf; --card:#fff; --border:#d9dfe8; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg:#12161d; --fg:#e8ecf2; --muted:#9aa5b8; --accent:#6aa3ff; --card:#1a2029; --border:#2b3441; }
-    }
-    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--fg); line-height:1.5; }
-    header, main { max-width:60rem; margin:0 auto; padding:1rem; }
-    nav ul { list-style:none; display:flex; gap:1rem; margin:0; padding:0; }
-    nav a { color:var(--accent); font-weight:600; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1rem 1.25rem; max-width:28rem; }
-    p { color:var(--muted); }
+    .skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: var(--accent-fg); padding: .5rem 1rem; z-index: 10; }
+    .skip:focus { left: 0; }
+    nav ul { flex-wrap: wrap; }
+    a { color: var(--accent); }
+    a.btn { text-decoration: none; display: inline-block; }
+    a.btn.primary { color: var(--accent-fg); }
+    section[id] { scroll-margin-top: 1rem; }
+    .hero { display: grid; gap: 1.5rem; align-items: center; grid-template-columns: 1fr; padding: 1.5rem 0 2rem; }
+    @media (min-width: 46rem) { .hero { grid-template-columns: 1.3fr 1fr; } }
+    .hero h1 { font-size: clamp(1.9rem, 6vw, 2.9rem); line-height: 1.15; margin: 0 0 .75rem; }
+    .lead { font-size: 1.15rem; color: var(--fg); margin: 0 0 1.25rem; }
+    .cta { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .hero svg { width: 100%; height: auto; max-width: 22rem; justify-self: center; }
+    .art-bg { fill: var(--card); stroke: var(--border); }
+    .art-a { fill: var(--accent); }
+    .art-b { fill: none; stroke: var(--accent); stroke-width: 6; }
+    .art-c { fill: var(--muted); }
+    h2.section-title { font-size: 1.5rem; margin: 2rem 0 .25rem; }
+    .section-intro { color: var(--muted); margin: 0 0 1rem; }
+    .services { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+    .service { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; }
+    .service svg { width: 3rem; height: 3rem; margin-bottom: .5rem; }
+    .service h3 { margin: 0 0 .4rem; font-size: 1.15rem; }
+    .service p { margin: 0; color: var(--muted); }
+    .ico-a { fill: var(--accent); } .ico-s { fill: none; stroke: var(--accent); stroke-width: 3; }
+    details { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: .25rem 1rem; margin-bottom: .6rem; }
+    summary { cursor: pointer; font-weight: 600; padding: .6rem 0; }
+    details p { margin: 0 0 .75rem; color: var(--muted); }
+    .contact-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+    @media (min-width: 46rem) { .contact-grid { grid-template-columns: 1.4fr 1fr; } }
+    .success { border: 1px solid var(--p3); border-radius: 6px; padding: .6rem .8rem; background: var(--card); margin-top: 1rem; }
+    .success:empty, .form-error:empty { display: none; }
+    .form-error { border: 1px solid var(--danger); border-radius: 6px; padding: .5rem .75rem; margin-top: 1rem; color: var(--danger); background: var(--card); }
+    .site-footer { max-width: 60rem; margin: 2rem auto 0; padding: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
+    .contact-details { list-style: none; margin: 0; padding: 0; color: var(--fg); }
+    .contact-details li { margin-bottom: .4rem; }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How big is Northlight Studio?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Northlight Studio is a team of 25 designers, producers and strategists working together on brand, web and print projects."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does a brand identity project take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A typical brand identity project takes six to eight weeks from kickoff workshop to final files, depending on the number of feedback rounds."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I start a project with you?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Send an enquiry through the contact form on this page. We log it as a ticket and reply within one working day to arrange a short discovery call."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you work with clients remotely?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Most of our clients work with us remotely, and we run workshops and design reviews by video call."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <header>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header">
     <nav aria-label="Main">
       <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="helpdesk.html">Helpdesk</a></li>
-        <li><a href="troubleshoot.html">Troubleshoot</a></li>
         <li><a href="staff.html">Staff</a></li>
+        <li><a href="troubleshoot.html">Troubleshoot</a></li>
       </ul>
     </nav>
   </header>
-  <main>
-    <h1>NorthLight</h1>
-    <div class="card">
-      <h2>Helpdesk</h2>
-      <p>Log IT tickets, track their status and watch response targets. Demo data only.</p>
-      <a href="helpdesk.html">Open the helpdesk &rarr;</a>
-    </div>
-    <div class="card" style="margin-top:1rem">
-      <h2>No internet?</h2>
-      <p>Click through a step-by-step decision tree: link, IP address, router, internet and DNS.</p>
-      <a href="troubleshoot.html">Open the troubleshooter &rarr;</a>
-    </div>
-    <div class="card" style="margin-top:1rem">
-      <h2>Staff access</h2>
-      <p>Two-step sign-in, role-based access and joiner/leaver controls. A browser-based learning model with fake data.</p>
-      <a href="staff.html">Open staff access &rarr;</a>
-    </div>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Northlight Studio: design that helps your business stand out</h1>
+        <p class="lead">We are a 25-person design studio. We turn ideas into brands, websites and printed work that people remember.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Start a project</a>
+          <a class="btn" href="#services">See our services</a>
+        </div>
+      </div>
+      <svg viewBox="0 0 240 200" role="img" aria-labelledby="hero-art-t">
+        <title id="hero-art-t">Illustration of a compass-style star shape above two overlapping design swatches, representing Northlight Studio's design work</title>
+        <rect class="art-bg" x="2" y="2" width="236" height="196" rx="12" stroke-width="2"/>
+        <polygon class="art-a" points="120,24 132,70 178,82 132,94 120,140 108,94 62,82 108,70"/>
+        <circle class="art-b" cx="120" cy="82" r="52"/>
+        <rect class="art-c" x="52" y="150" width="62" height="28" rx="6"/>
+        <rect class="art-a" x="126" y="150" width="62" height="28" rx="6"/>
+      </svg>
+    </section>
+
+    <section id="services" aria-labelledby="services-title">
+      <h2 class="section-title" id="services-title">What we do</h2>
+      <p class="section-intro">Three services, delivered by one team.</p>
+      <div class="services">
+        <article class="service">
+          <svg viewBox="0 0 48 48" role="img" aria-labelledby="ic1"><title id="ic1">Icon of a star inside a circle, representing brand identity</title><circle class="ico-s" cx="24" cy="24" r="20"/><polygon class="ico-a" points="24,10 28,20 38,22 30,28 32,38 24,32 16,38 18,28 10,22 20,20"/></svg>
+          <h3>Brand identity</h3>
+          <p>Logos, colour, type and guidelines that make your business easy to recognise and easy to trust.</p>
+        </article>
+        <article class="service">
+          <svg viewBox="0 0 48 48" role="img" aria-labelledby="ic2"><title id="ic2">Icon of a browser window with a header bar, representing web and interface design</title><rect class="ico-s" x="4" y="8" width="40" height="32" rx="4"/><line class="ico-s" x1="4" y1="18" x2="44" y2="18"/><rect class="ico-a" x="10" y="24" width="14" height="10" rx="2"/><rect class="ico-a" x="28" y="24" width="10" height="4" rx="2"/></svg>
+          <h3>Web and interface design</h3>
+          <p>Fast, accessible websites and app screens, designed with real content and tested with real people.</p>
+        </article>
+        <article class="service">
+          <svg viewBox="0 0 48 48" role="img" aria-labelledby="ic3"><title id="ic3">Icon of a folded page with a printed corner, representing print and packaging design</title><path class="ico-s" d="M10 6h20l8 8v28H10z"/><path class="ico-s" d="M30 6v8h8"/><rect class="ico-a" x="15" y="22" width="18" height="4" rx="2"/><rect class="ico-a" x="15" y="30" width="12" height="4" rx="2"/></svg>
+          <h3>Print and packaging</h3>
+          <p>Brochures, signage and packaging that look right on screen and come out right from the printer.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">Frequently asked questions</h2>
+      <p class="section-intro">Quick answers before you get in touch.</p>
+      <details>
+        <summary>How big is Northlight Studio?</summary>
+        <p>Northlight Studio is a team of 25 designers, producers and strategists working together on brand, web and print projects.</p>
+      </details>
+      <details>
+        <summary>How long does a brand identity project take?</summary>
+        <p>A typical brand identity project takes six to eight weeks from kickoff workshop to final files, depending on the number of feedback rounds.</p>
+      </details>
+      <details>
+        <summary>How do I start a project with you?</summary>
+        <p>Send an enquiry through the contact form on this page. We log it as a ticket and reply within one working day to arrange a short discovery call.</p>
+      </details>
+      <details>
+        <summary>Do you work with clients remotely?</summary>
+        <p>Yes. Most of our clients work with us remotely, and we run workshops and design reviews by video call.</p>
+      </details>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">Contact us</h2>
+      <p class="section-intro">Tell us about your project. Your enquiry is saved as a ticket in our <a href="helpdesk.html">Help Desk</a>.</p>
+      <div class="contact-grid">
+        <form id="contact-form" class="panel" novalidate>
+          <div class="field">
+            <label for="c-name">Name</label>
+            <input id="c-name" name="name" type="text" maxlength="80" autocomplete="name" required>
+            <p class="error" id="c-name-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="c-email">Email</label>
+            <input id="c-email" name="email" type="email" maxlength="120" autocomplete="email" required>
+            <p class="error" id="c-email-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" name="message" rows="5" maxlength="800" required></textarea>
+            <p class="error" id="c-message-error" role="alert"></p>
+          </div>
+          <button type="submit" class="btn primary">Send enquiry</button>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <p class="success" id="form-success" role="status"></p>
+        </form>
+        <aside aria-label="Studio details">
+          <h3>Studio details</h3>
+          <ul class="contact-details">
+            <li>Email: hello@northlight.example</li>
+            <li>Phone: 555 0100 (fake number)</li>
+            <li>Open: Monday to Friday, 9:00 to 17:30</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <p>Northlight Studio is a fictional studio. All names, numbers and enquiries on this site are fake demo data.</p>
+  </footer>
+
+  <script src="index.js"></script>
 </body>
 </html>
