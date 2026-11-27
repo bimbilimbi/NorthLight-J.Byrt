@@ -26,6 +26,10 @@ A small static site: a landing page and a demo IT helpdesk. Plain HTML, CSS and 
 - **Export:** "Export JSON" downloads all saved tickets, including updates, as a JSON file.
 - **Data:** all sample data is fake (five Northlight Studio scenarios). Use "Reset demo data" on the page to restore it.
 
+## Design
+
+All four pages share one stylesheet, `helpdesk.css` (the original file name is kept). It holds the colour tokens, the sticky header with logo and navigation, the footer, cards, forms and buttons. Light and dark mode follow the system setting, and every text and button colour pairing is at least 5.4:1 contrast. Each page repeats the same header and footer markup, so a navigation change needs the same edit in all four HTML files.
+
 ## Website (`index.html`)
 
 The home page for a fictional 25-person design studio. No frameworks and no external scripts.

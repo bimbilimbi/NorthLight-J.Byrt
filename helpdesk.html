@@ -8,18 +8,15 @@
 </head>
 <body>
   <header class="site-header">
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="helpdesk.html" aria-current="page">Helpdesk</a></li>
-        <li><a href="troubleshoot.html">Troubleshoot</a></li>
-        <li><a href="staff.html">Staff</a></li>
-      </ul>
-    </nav>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 32 32" role="img" aria-labelledby="logo-t"><title id="logo-t">Northlight Studio logo: a four-pointed star inside a circle</title><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><polygon fill="currentColor" points="16,5 18.8,13.2 27,16 18.8,18.8 16,27 13.2,18.8 5,16 13.2,13.2"/></svg><span>Northlight Studio</span></a>
+      <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="helpdesk.html" aria-current="page">Helpdesk</a></li><li><a href="staff.html">Staff</a></li><li><a href="troubleshoot.html">Troubleshoot</a></li></ul></nav>
+    </div>
   </header>
 
   <main>
     <h1>Helpdesk</h1>
+    <p class="page-sub">Log IT issues, see their priority and keep an eye on response targets. Demo data only.</p>
     <p id="storage-notice" class="notice" role="status" hidden></p>
 
     <section class="panel" aria-labelledby="form-title">
@@ -92,6 +89,9 @@
       <p class="empty" id="empty" hidden>No tickets to show.</p>
     </section>
   </main>
+  <footer class="site-footer">
+    <p>Northlight Studio is a fictional studio. All names, numbers and data on this site are fake demo data.</p>
+  </footer>
 
   <script src="helpdesk.js"></script>
 </body>

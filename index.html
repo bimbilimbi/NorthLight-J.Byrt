@@ -6,44 +6,6 @@
   <title>Northlight Studio | Brand, Web and Print Design</title>
   <meta name="description" content="Northlight Studio is a 25-person design studio creating brand identities, websites and print for growing businesses. Start a project today.">
   <link rel="stylesheet" href="helpdesk.css">
-  <style>
-    .skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: var(--accent-fg); padding: .5rem 1rem; z-index: 10; }
-    .skip:focus { left: 0; }
-    nav ul { flex-wrap: wrap; }
-    a { color: var(--accent); }
-    a.btn { text-decoration: none; display: inline-block; }
-    a.btn.primary { color: var(--accent-fg); }
-    section[id] { scroll-margin-top: 1rem; }
-    .hero { display: grid; gap: 1.5rem; align-items: center; grid-template-columns: 1fr; padding: 1.5rem 0 2rem; }
-    @media (min-width: 46rem) { .hero { grid-template-columns: 1.3fr 1fr; } }
-    .hero h1 { font-size: clamp(1.9rem, 6vw, 2.9rem); line-height: 1.15; margin: 0 0 .75rem; }
-    .lead { font-size: 1.15rem; color: var(--fg); margin: 0 0 1.25rem; }
-    .cta { display: flex; flex-wrap: wrap; gap: .75rem; }
-    .hero svg { width: 100%; height: auto; max-width: 22rem; justify-self: center; }
-    .art-bg { fill: var(--card); stroke: var(--border); }
-    .art-a { fill: var(--accent); }
-    .art-b { fill: none; stroke: var(--accent); stroke-width: 6; }
-    .art-c { fill: var(--muted); }
-    h2.section-title { font-size: 1.5rem; margin: 2rem 0 .25rem; }
-    .section-intro { color: var(--muted); margin: 0 0 1rem; }
-    .services { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-    .service { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; }
-    .service svg { width: 3rem; height: 3rem; margin-bottom: .5rem; }
-    .service h3 { margin: 0 0 .4rem; font-size: 1.15rem; }
-    .service p { margin: 0; color: var(--muted); }
-    .ico-a { fill: var(--accent); } .ico-s { fill: none; stroke: var(--accent); stroke-width: 3; }
-    details { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: .25rem 1rem; margin-bottom: .6rem; }
-    summary { cursor: pointer; font-weight: 600; padding: .6rem 0; }
-    details p { margin: 0 0 .75rem; color: var(--muted); }
-    .contact-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
-    @media (min-width: 46rem) { .contact-grid { grid-template-columns: 1.4fr 1fr; } }
-    .success { border: 1px solid var(--p3); border-radius: 6px; padding: .6rem .8rem; background: var(--card); margin-top: 1rem; }
-    .success:empty, .form-error:empty { display: none; }
-    .form-error { border: 1px solid var(--danger); border-radius: 6px; padding: .5rem .75rem; margin-top: 1rem; color: var(--danger); background: var(--card); }
-    .site-footer { max-width: 60rem; margin: 2rem auto 0; padding: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
-    .contact-details { list-style: none; margin: 0; padding: 0; color: var(--fg); }
-    .contact-details li { margin-bottom: .4rem; }
-  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -88,14 +50,10 @@
 <body>
   <a class="skip" href="#main">Skip to main content</a>
   <header class="site-header">
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="helpdesk.html">Helpdesk</a></li>
-        <li><a href="staff.html">Staff</a></li>
-        <li><a href="troubleshoot.html">Troubleshoot</a></li>
-      </ul>
-    </nav>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 32 32" role="img" aria-labelledby="logo-t"><title id="logo-t">Northlight Studio logo: a four-pointed star inside a circle</title><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><polygon fill="currentColor" points="16,5 18.8,13.2 27,16 18.8,18.8 16,27 13.2,18.8 5,16 13.2,13.2"/></svg><span>Northlight Studio</span></a>
+      <nav aria-label="Main"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="helpdesk.html">Helpdesk</a></li><li><a href="staff.html">Staff</a></li><li><a href="troubleshoot.html">Troubleshoot</a></li></ul></nav>
+    </div>
   </header>
 
   <main id="main">
@@ -196,10 +154,10 @@
       </div>
     </section>
   </main>
-
   <footer class="site-footer">
-    <p>Northlight Studio is a fictional studio. All names, numbers and enquiries on this site are fake demo data.</p>
+    <p>Northlight Studio is a fictional studio. All names, numbers and data on this site are fake demo data.</p>
   </footer>
+
 
   <script src="index.js"></script>
 </body>
