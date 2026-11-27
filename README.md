@@ -8,6 +8,7 @@ A small static site: a landing page and a demo IT helpdesk. Plain HTML, CSS and 
 - `helpdesk.html` – ticket form (requester, issue, impact, urgency) and ticket list.
 - `troubleshoot.html` – click-through decision tree for "no internet" (link, IP, router, internet, DNS).
 - `crm.html` + `crm.js` – customer system: leads, accounts, contacts, opportunities, pipeline chart and support cases (see "CRM").
+- `automation.html` + `automation.js` + `rules.json` – rules-driven automation, simulated Outbox and execution log (see "Automation").
 - `staff.html` + `staff.js` – staff sign-in, roles, joiners and leavers (see "Staff access").
 
 ## Helpdesk behaviour
@@ -36,8 +37,8 @@ All four pages share one stylesheet, `helpdesk.css` (the original file name is k
 The home page for a fictional 25-person design studio. No frameworks and no external scripts.
 
 - **SEO:** title under 60 characters, meta description under 155, one H1, descriptive titles on every inline SVG, and FAQPage JSON-LD that matches the visible FAQ text word for word.
-- **Contact form:** name, email and message with inline validation. A valid submission creates a ticket directly in the Help Desk's `localStorage` key (`helpdesk.tickets.v1`) with priority P3, so it appears in the Help Desk list straight away. If the stored ticket data is damaged, the form shows an error and leaves it untouched.
-- **First visit:** if the Help Desk has never been opened, the enquiry becomes ticket HD-001 and the five demo tickets are not created. Use "Reset demo data" on the Help Desk page to bring them back.
+- **Contact form:** name, email and message with inline validation. A valid submission is handed to the automation engine (see "Automation"), which creates a CRM lead and a Help Desk ticket in `helpdesk.tickets.v1` (P3, or P1 if the message says "urgent"), so both appear straight away. If the stored ticket data is damaged, the ticket is not created, nothing is overwritten and the visitor is told a team member will check by hand.
+- **First visit:** the CRM keeps its demo data, because the lead is added through the CRM code. But if the Help Desk has never been opened, the enquiry becomes ticket HD-001 and the five demo tickets are not created. Use "Reset demo data" on the Help Desk page to bring them back.
 - **Accessibility:** skip link, labelled form with `aria-invalid` errors, text and button colours at WCAG AA contrast or better in light and dark mode, and a layout checked at 320 to 390 px wide.
 - All names, numbers and enquiries are fake.
 
@@ -52,6 +53,20 @@ A small customer system for the fictional studio. Plain HTML, CSS and JavaScript
 - **Chart:** a responsive bar chart of opportunities per stage. It redraws after every change and has a text description for screen readers.
 - **Seed data:** on first load there are three fake leads and one open case that is already two hours overdue. There are no accounts or opportunities until a lead is converted. "Reset demo data" restores this.
 - **Tests:** `node tools/test-crm.js` covers seeding, convert, stages, reasons, cases, overdue logic, persistence and damaged storage.
+
+## Automation (`automation.html`, `automation.js`, `rules.json`)
+
+A small rules-driven engine that runs when someone submits the contact form on the home page. **It is a simulation: no real emails or messages are ever sent.** The Outbox is just a list in `localStorage`, and all data is fake.
+
+- **Rules are data.** `rules.json` lists each rule's trigger, conditions and actions. `automation.js` only knows generic building blocks (condition operators, four action types and `{{name}}`-style templates), so the keyword, priority, alert recipient and wording can be changed in `rules.json` without touching the code.
+- **Rule 1, Standard enquiry:** creates a CRM lead (through the `crm.js` API, so the demo data is kept) and a Help Desk ticket in `helpdesk.tickets.v1` (impact low, urgency medium, so P3).
+- **Rule 2, Urgent keyword:** if the message contains the word "urgent" in any capitalisation, the ticket is escalated to P1 (with an "Automation" note on the ticket) and a simulated alert is added to the Outbox. Matching is by whole word, so "urgently" does not match, but "non-urgent" does.
+- **Rules run in order** and share what earlier rules created. If rule 1 is disabled, the escalation is skipped and logged as skipped.
+- **Execution log:** every rule that runs writes a timestamped entry (rule, trigger, matched conditions, and what each action did or why it failed or was skipped). The latest 200 are kept in `automation.log.v1`; the Outbox (`automation.outbox.v1`) keeps the latest 100.
+- **Safe fallback:** the page loads `rules.json` with `fetch`. When that is not possible, such as opening the files straight from disk (`file://`), a built-in copy is used and the dashboard says so. A test makes sure the copy stays identical to `rules.json`. Rules with unknown actions or fields are ignored with a warning.
+- **Failures are contained:** if the Help Desk data is damaged, that action is logged as failed, nothing is overwritten and the CRM lead is still created.
+- **Dashboard:** `automation.html` shows the active rules, a test trigger with normal and urgent examples, the Outbox and the execution log, each with a clear button.
+- **Tests:** `node tools/test-automation.js`.
 
 ## Staff access (`staff.html`)
 

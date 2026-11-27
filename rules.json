@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "description": "Automation rules for website enquiries. Rules run in order; later rules can use what earlier rules created. Everything here is a simulation: no real emails or messages are sent.",
+  "rules": [
+    {
+      "id": "standard-enquiry",
+      "name": "Standard enquiry",
+      "description": "Every website enquiry becomes a CRM lead and a Help Desk ticket.",
+      "enabled": true,
+      "trigger": { "event": "enquiry.submitted" },
+      "conditions": [],
+      "actions": [
+        {
+          "type": "crm.createLead",
+          "params": {
+            "name": "{{name}}",
+            "email": "{{email}}",
+            "company": "Unknown company",
+            "source": "Website contact form"
+          }
+        },
+        {
+          "type": "helpdesk.createTicket",
+          "params": {
+            "requester": "{{name}}",
+            "title": "Website enquiry from {{name}}",
+            "description": "{{message}}\n\nContact: {{email}} (website contact form)",
+            "impact": "low",
+            "urgency": "medium"
+          }
+        }
+      ]
+    },
+    {
+      "id": "urgent-keyword",
+      "name": "Urgent keyword",
+      "description": "If the message contains the word \"urgent\" (any capitalisation), escalate the ticket to P1 and add a simulated alert to the Outbox.",
+      "enabled": true,
+      "trigger": { "event": "enquiry.submitted" },
+      "conditions": [
+        { "field": "message", "operator": "containsWord", "value": "urgent" }
+      ],
+      "actions": [
+        {
+          "type": "helpdesk.escalatePriority",
+          "params": {
+            "priority": "P1",
+            "note": "Priority escalated to P1 by automation: the message contains the word \"urgent\"."
+          }
+        },
+        {
+          "type": "outbox.addAlert",
+          "params": {
+            "channel": "Email (simulated)",
+            "to": "it-oncall@northlight.example",
+            "subject": "URGENT website enquiry from {{name}}",
+            "body": "{{name}} ({{email}}) sent an urgent enquiry. Ticket {{ticketId}} was escalated to P1.\n\nMessage: {{message}}"
+          }
+        }
+      ]
+    }
+  ]
+}

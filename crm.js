@@ -671,6 +671,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    // On other pages (for example the home page) crm.js is loaded only for window.Crm.
+    if (!document.getElementById('lead-form')) return;
     init();
     wire();
     renderAll();

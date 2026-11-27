@@ -1,13 +1,15 @@
 (function () {
   'use strict';
 
-  // Must match STORAGE_KEY in helpdesk.js so enquiries appear in the Help Desk list.
-  var STORAGE_KEY = 'helpdesk.tickets.v1';
+  // The contact form hands the enquiry to the automation engine (automation.js). The rules in
+  // rules.json decide what happens: a CRM lead, a Help Desk ticket, and for messages containing
+  // "urgent" a P1 escalation plus a simulated Outbox alert.
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   var form = document.getElementById('contact-form');
   var okBox = document.getElementById('form-success');
   var errBox = document.getElementById('form-error');
+  var submitBtn = form.querySelector('button[type="submit"]');
   var NAMES = ['name', 'email', 'message'];
 
   function setError(name, msg) {
@@ -23,10 +25,7 @@
   }
 
   function check(name, v) {
-    if (name === 'name') {
-      if (!v) return 'Enter your name.';
-      return '';
-    }
+    if (name === 'name') return v ? '' : 'Enter your name.';
     if (name === 'email') {
       if (!v) return 'Enter your email address.';
       if (!EMAIL_RE.test(v)) return 'Enter a valid email address, like name@example.com.';
@@ -37,38 +36,34 @@
     return '';
   }
 
-  function pad(n) { return String(n).padStart(3, '0'); }
+  function link(href, text) {
+    var a = document.createElement('a');
+    a.href = href;
+    a.textContent = text;
+    return a;
+  }
 
-  // Adds a ticket in the exact shape helpdesk.js expects. Throws if storage can't be used safely.
-  function createTicket(v) {
-    var list = [];
-    var raw = localStorage.getItem(STORAGE_KEY);
-    if (raw !== null) {
-      list = JSON.parse(raw);
-      if (!Array.isArray(list)) throw new Error('Existing ticket data is not a list');
+  function showSuccess(name, s) {
+    okBox.textContent = '';
+    var t = function (text) { okBox.appendChild(document.createTextNode(text)); };
+    t('Thank you, ' + name + '. Your enquiry ');
+    if (s.ticketId && s.leadId) {
+      t('is logged as ticket ' + s.ticketId + ' in the ');
+      okBox.appendChild(link('helpdesk.html', 'Help Desk'));
+      t(' and as lead ' + s.leadId + ' in our ');
+      okBox.appendChild(link('crm.html', 'CRM'));
+      t('.');
+    } else if (s.ticketId) {
+      t('is logged as ticket ' + s.ticketId + ' in the ');
+      okBox.appendChild(link('helpdesk.html', 'Help Desk'));
+      t('.');
+    } else {
+      t('was received as lead ' + s.leadId + ' in our ');
+      okBox.appendChild(link('crm.html', 'CRM'));
+      t('.');
     }
-    var max = 0;
-    list.forEach(function (t) {
-      var m = t && typeof t.id === 'string' && /^HD-(\d+)$/.exec(t.id);
-      if (m && parseInt(m[1], 10) > max) max = parseInt(m[1], 10);
-    });
-    var ticket = {
-      id: 'HD-' + pad(max + 1),
-      requester: v.name,
-      title: ('Website enquiry from ' + v.name).slice(0, 120),
-      description: v.message + '\n\nContact: ' + v.email + ' (website contact form)',
-      impact: 'low',
-      urgency: 'medium',
-      priority: 'P3',
-      status: 'New',
-      createdAt: Date.now(),
-      respondedAt: null,
-      resolvedAt: null,
-      notes: []
-    };
-    list.push(ticket);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    return ticket;
+    if (s.escalated) t(' Because it looks urgent, it was marked priority P1 and an alert was queued for the on-call team (simulated).');
+    t(' We will reply within one working day.');
   }
 
   NAMES.forEach(function (n) {
@@ -93,18 +88,24 @@
     });
     if (firstBad) { document.getElementById('c-' + firstBad).focus(); return; }
 
-    try {
-      var t = createTicket(values);
-      form.reset();
-      okBox.textContent = '';
-      okBox.appendChild(document.createTextNode('Thank you, ' + values.name + '. Your enquiry is logged as ticket ' + t.id + ' and is now in the '));
-      var a = document.createElement('a');
-      a.href = 'helpdesk.html';
-      a.textContent = 'Help Desk';
-      okBox.appendChild(a);
-      okBox.appendChild(document.createTextNode('. We will reply within one working day.'));
-    } catch (err) {
-      errBox.textContent = 'Sorry, your enquiry could not be saved in this browser (storage is unavailable or its ticket data is damaged). Nothing was changed. You can email hello@northlight.example instead.';
+    if (!window.Automation) {
+      errBox.textContent = 'Sorry, the enquiry service is not available. Please email hello@northlight.example instead.';
+      return;
     }
+    submitBtn.disabled = true;
+    window.Automation.trigger(window.Automation.EVENT_SUBMITTED, values).then(function (result) {
+      var s = window.Automation.summarize(result);
+      if (!s.ticketId && !s.leadId) {
+        errBox.textContent = 'Sorry, your enquiry could not be saved in this browser (storage is unavailable or its data is damaged). Nothing was changed. You can email hello@northlight.example instead.';
+        return;
+      }
+      form.reset();
+      showSuccess(values.name, s);
+      if (s.errors.length) {
+        errBox.textContent = 'Part of the processing did not complete, so a team member will check your enquiry by hand.';
+      }
+    }).catch(function () {
+      errBox.textContent = 'Sorry, something went wrong and your enquiry was not saved. You can email hello@northlight.example instead.';
+    }).then(function () { submitBtn.disabled = false; });
   });
 })();
